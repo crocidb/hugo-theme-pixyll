@@ -1900,3 +1900,17 @@ code {
   font-size: 0.1rem;
   color: #efefef;
 }
+
+/* Plain (no-language) pre blocks — e.g. poems, ascii art.
+   The generic inline-code rule above (white bg + padding) used to be masked
+   by highlight.js adding its dark `.hljs` class; now hljs only processes
+   blocks with an explicit language class, so give plain blocks the same
+   dark look directly and neutralize the inline-code styling. */
+.post-content pre:not([style]) {
+  background-color: #232323;
+}
+.post-content pre:not([style]) code {
+  background-color: transparent;
+  padding: 0;
+  color: #e6e1dc;
+}

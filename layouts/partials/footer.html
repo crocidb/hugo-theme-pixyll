@@ -10,9 +10,16 @@
       </div>
     </footer>
 
-    <!-- Highlight -->
+    <!-- Highlight: only blocks with an explicit language class (```lang fences);
+         bare fences (poems, ascii art) stay untouched by hljs auto-detection -->
     <script src="/js/highlight.pack.js"></script>
-    <script>hljs.initHighlightingOnLoad();</script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('pre code[class*="language-"]').forEach(function (block) {
+          hljs.highlightBlock(block);
+        });
+      });
+    </script>
 
     <!-- Umami Analytics -->
     {{ partial "umami_analytics.html" . }}
